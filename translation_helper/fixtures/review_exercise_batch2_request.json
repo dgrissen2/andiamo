@@ -1,0 +1,33 @@
+{
+  "canonical_keys": [
+    "di fronte",
+    "indispensabile",
+    "schifo",
+    "in fondo ognuno di noi",
+    "mi pare",
+    "mi faccia",
+    "faticoso",
+    "aggiungere",
+    "accidenti",
+    "scaricare",
+    "evitare",
+    "infine",
+    "traslocare",
+    "squisito",
+    "riposare",
+    "attrezzatura",
+    "ce l'ho",
+    "sporco",
+    "verso",
+    "chiacchiere"
+  ],
+  "tenses": [
+    "condizionale presente",
+    "trapassato prossimo",
+    "imperativo",
+    "congiuntivo presente",
+    "congiuntivo imperfetto"
+  ],
+  "b1_priorities": ["B1_CORE", "B1_PLUS"],
+  "debug": true
+}

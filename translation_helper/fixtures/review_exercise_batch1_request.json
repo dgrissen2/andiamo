@@ -1,0 +1,33 @@
+{
+  "canonical_keys": [
+    "anzi",
+    "stretta",
+    "attrezzatura",
+    "cartina",
+    "è stata sistemata",
+    "ce l'ho",
+    "in fondo ognuno di noi",
+    "tutto sommato",
+    "mi pare",
+    "i vostri comodi",
+    "anello",
+    "fammi vedere",
+    "è tutto a posto",
+    "sporco",
+    "verso",
+    "spartire",
+    "chiacchiere",
+    "si parte",
+    "guadagnare",
+    "valigia"
+  ],
+  "tenses": [
+    "condizionale presente",
+    "trapassato prossimo",
+    "imperativo",
+    "congiuntivo presente",
+    "congiuntivo imperfetto"
+  ],
+  "b1_priorities": ["B1_CORE", "B1_PLUS"],
+  "debug": true
+}

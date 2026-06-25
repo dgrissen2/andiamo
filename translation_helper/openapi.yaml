@@ -1,0 +1,508 @@
+openapi: 3.1.0
+info:
+  title: Andiamo Vocabulary API
+  description: API for retrieving recently saved Italian vocabulary words in Andiamo
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Production server on Fly.io
+paths:
+  /recent:
+    get:
+      operationId: getRecentWords
+      summary: Get recently saved Italian vocabulary words
+      description: Returns the most recently saved Italian words with translations and verb analysis
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of words to return
+          required: false
+          schema:
+            type: integer
+            default: 100
+        - name: days
+          in: query
+          description: Only return words saved in the last N days
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of recent vocabulary words
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                    description: Number of words returned
+                  total_saved:
+                    type: integer
+                    description: Total words in database
+                  words:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        saved_at:
+                          type: string
+                          format: date-time
+                        italian_text:
+                          type: string
+                          description: The original Italian word or phrase that was highlighted
+                        translation:
+                          type: string
+                        example:
+                          type: string
+                        tags:
+                          type: array
+                          description: Optional sticky capture tags associated with the saved word
+                          items:
+                            type: string
+                        user_note:
+                          type: string
+                          description: Optional user-authored note saved alongside the generated enrichment
+                        is_verb:
+                          type: boolean
+                        infinitive:
+                          type: string
+                          nullable: true
+                        auxiliary:
+                          type: string
+                          nullable: true
+                          enum: [avere, essere, both]
+  /saveLessonLearnings:
+    post:
+      operationId: saveLessonLearnings
+      summary: Save lesson learning notes from a quiz or study session
+      description: Stores a structured lesson learning entry with title, summary, and full markdown content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                title:
+                  type: string
+                  description: Title of the lesson or quiz session
+                summary:
+                  type: string
+                  description: Brief summary of what was learned or struggled with
+                content:
+                  type: string
+                  description: Full markdown content with quiz results, mistakes, and learnings
+      responses:
+        '200':
+          description: Lesson saved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  count:
+                    type: integer
+                  timestamp:
+                    type: string
+  /retrieveLessonLearnings:
+    post:
+      operationId: retrieveLessonLearnings
+      summary: Search and synthesize past lesson learnings
+      description: Uses semantic search to find relevant past lessons and synthesizes a markdown summary
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [query]
+              properties:
+                query:
+                  type: string
+                  description: Natural language query about past struggles or topics (e.g. "What did I struggle with regarding irregular verbs?")
+                start_date:
+                  type: string
+                  format: date
+                  description: Optional start date filter (YYYY-MM-DD)
+                end_date:
+                  type: string
+                  format: date
+                  description: Optional end date filter (YYYY-MM-DD)
+      responses:
+        '200':
+          description: Synthesized lesson learnings
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  query:
+                    type: string
+                  lessons_searched:
+                    type: integer
+                  synthesis:
+                    type: string
+                    description: Markdown-formatted synthesis of relevant lesson learnings
+  /review/due:
+    get:
+      operationId: getDueReviews
+      summary: Get vocabulary words due for spaced repetition review
+      description: Returns review words sorted by queue priority. By default this is the normal due queue (most overdue first). When `force_new_tags` is provided, the queue prioritizes tagged never-reviewed words first, then tagged due words, then other due words as fallback.
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of words to return (1-100)
+          required: false
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: force_new_tags
+          in: query
+          description: Comma-separated tags. Rebuilds the queue by prioritizing tagged never-reviewed words, then tagged due words, then other due words as fallback. Tagged reviewed words that are not due are excluded.
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Words due for review
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  words:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        canonical_key:
+                          type: string
+                          description: Canonical form of the word (infinitive for verbs)
+                        original_texts:
+                          type: array
+                          items:
+                            type: string
+                          description: All surface forms the user has looked up
+                        translation:
+                          type: string
+                        example_sentence:
+                          type: string
+                        example_translation:
+                          type: string
+                        cloze_word:
+                          type: string
+                          description: Exact token from example_sentence to blank for cloze exercises
+                        notes:
+                          type: array
+                          description: Optional user-authored note history appended on saves
+                          items:
+                            type: object
+                            properties:
+                              text:
+                                type: string
+                              added_at:
+                                type: string
+                                format: date-time
+                        verb_analysis:
+                          type: object
+                          nullable: true
+                          properties:
+                            is_verb:
+                              type: boolean
+                            infinitive:
+                              type: string
+                            tense_description:
+                              type: string
+                            irregular_present:
+                              type: string
+                              nullable: true
+                            past_participle:
+                              type: string
+                            passato_prossimo_auxiliary:
+                              type: string
+                              nullable: true
+                              enum: [avere, essere, both]
+                            passato_prossimo_example:
+                              type: string
+                        lookup_count:
+                          type: integer
+                          description: Number of times user looked this word up
+                        review_count:
+                          type: integer
+                          description: Number of times user has reviewed this word
+                        ease_factor:
+                          type: number
+                          description: SM-2 ease factor (lower means harder word, min 1.3)
+                        interval_days:
+                          type: number
+                          description: Current review interval in days
+                        consecutive_correct:
+                          type: integer
+                          description: Number of consecutive correct reviews
+                        next_review_at:
+                          type: string
+                          format: date-time
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  /review/record:
+    post:
+      operationId: recordReview
+      summary: Record the result of a vocabulary review
+      description: After quizzing the user on a word, record how well they did. This updates the spaced repetition schedule for that word.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [canonical_key, grade]
+              properties:
+                canonical_key:
+                  type: string
+                  description: The canonical_key of the word reviewed
+                grade:
+                  type: string
+                  enum: [again, hard, good, easy]
+                  description: "How well the user recalled the word. again=completely forgot, hard=barely remembered, good=remembered with effort, easy=instant recall"
+      responses:
+        '200':
+          description: Review recorded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  entry:
+                    type: object
+                    properties:
+                      canonical_key:
+                        type: string
+                      translation:
+                        type: string
+                      ease_factor:
+                        type: number
+                      interval_days:
+                        type: number
+                      consecutive_correct:
+                        type: integer
+                      review_count:
+                        type: integer
+                      next_review_at:
+                        type: string
+                        format: date-time
+        '400':
+          description: Invalid request (missing canonical_key or invalid grade)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Word not found in SRS store
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  /srs/stats:
+    get:
+      operationId: getSrsStats
+      summary: Get spaced repetition statistics
+      description: Returns summary counts of total, due, and never-reviewed words
+      responses:
+        '200':
+          description: SRS statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_words:
+                    type: integer
+                  due_now:
+                    type: integer
+                    description: Words currently due for review
+                  never_reviewed:
+                    type: integer
+                    description: Words saved but never reviewed
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  /srs/tags:
+    get:
+      operationId: getSrsTags
+      summary: List known vocabulary tags
+      description: Returns unique SRS tags for capture-time typeahead suggestions.
+      responses:
+        '200':
+          description: Tag list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  tags:
+                    type: array
+                    items:
+                      type: string
+  /srs/words:
+    get:
+      operationId: getSrsWords
+      summary: List SRS words
+      description: Returns SRS word summaries for the words console, including tags and optional B1 metadata.
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [new, due, all]
+            default: all
+      responses:
+        '200':
+          description: SRS word summaries
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  words:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        canonical_key:
+                          type: string
+                        translation:
+                          type: string
+                        example_sentence:
+                          type: string
+                        example_translation:
+                          type: string
+                        cloze_word:
+                          type: string
+                          description: Exact token from example_sentence to blank for cloze exercises
+                        tags:
+                          type: array
+                          items:
+                            type: string
+                        b1_metadata:
+                          type: object
+                          description: Optional B1 exam-priority metadata applied by the batch console
+  /srs/b1/preview:
+    post:
+      operationId: previewB1Priority
+      summary: Preview B1 exam-priority metadata
+      description: Classifies selected SRS words against the local B1 primer without mutating the store.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tags:
+                  type: array
+                  items:
+                    type: string
+                canonical_keys:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Preview classifications
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  batch_id:
+                    type: string
+                  count:
+                    type: integer
+                  high_priority_count:
+                    type: integer
+                  classifications:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        canonical_key:
+                          type: string
+                        translation:
+                          type: string
+                        tags:
+                          type: array
+                          items:
+                            type: string
+                        b1_metadata:
+                          type: object
+  /srs/b1/apply:
+    post:
+      operationId: applyB1Priority
+      summary: Apply reviewed B1 exam-priority metadata
+      description: Merges approved high-priority B1 metadata into existing SRS entries without changing scheduling data.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [classifications]
+              properties:
+                classifications:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        '200':
+          description: Metadata apply result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  applied_count:
+                    type: integer
+                  skipped_count:
+                    type: integer
+                  applied:
+                    type: array
+                    items:
+                      type: string
+                  skipped:
+                    type: array
+                    items:
+                      type: object

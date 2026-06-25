@@ -1,0 +1,218 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --ink: #1f3a5f;
+  --ink-900: #142744;
+  --mare: #3e5e95;
+  --mare-600: #4f6fa8;
+  --nebbia: #8a94b8;
+  --nebbia-700: #6a7498;
+  --nebbia-300: #b8bfd4;
+  --nebbia-200: #d0d5e2;
+  --nebbia-100: #e5e8ef;
+  --nebbia-50: #f0f2f7;
+  --coralla: #d4647a;
+  --coralla-600: #c04e66;
+  --coralla-100: #fae6eb;
+  --viola: #7a6ba8;
+  --viola-100: #ede9f3;
+  --paper: #f4f2ee;
+  --latte: #faf8f4;
+  --panna: #fffdf9;
+  --fg: var(--ink);
+  --fg-muted: var(--nebbia-700);
+  --fg-subtle: var(--nebbia);
+  --border: var(--nebbia-200);
+  --border-subtle: var(--nebbia-100);
+  --accent: var(--mare);
+  --accent-hover: var(--mare-600);
+  --accent-fg: var(--panna);
+  --success: var(--coralla);
+  --danger: #b84444;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+  --shadow-xs: 0 1px 2px rgba(31, 58, 95, 0.04);
+  --shadow-sm: 0 1px 2px rgba(31, 58, 95, 0.04), 0 2px 6px rgba(31, 58, 95, 0.06);
+  --shadow-md: 0 2px 4px rgba(31, 58, 95, 0.06), 0 8px 20px rgba(31, 58, 95, 0.08);
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px rgba(62, 94, 149, 0.55);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: var(--fg);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.andiamo-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.a-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 13px;
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: var(--panna);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 120ms ease, opacity 120ms ease;
+}
+
+.a-button:hover {
+  background: var(--mare);
+}
+
+.a-button:disabled {
+  cursor: wait;
+  opacity: 0.58;
+}
+
+.a-button.secondary {
+  border: 1px solid var(--border-subtle);
+  background: var(--latte);
+  color: var(--ink);
+}
+
+.a-button.secondary:hover {
+  background: var(--nebbia-50);
+}
+
+.a-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
+  background: var(--nebbia-50);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.a-pill.priority {
+  background: var(--coralla-100);
+  color: var(--coralla-600);
+}
+
+.a-pill.info {
+  background: var(--viola-100);
+  color: var(--viola);
+}
+
+.a-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--latte);
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-gate {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 28px;
+  background: var(--paper);
+}
+
+.auth-gate-panel {
+  width: min(100%, 560px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--panna);
+  box-shadow: var(--shadow-md);
+  padding: 28px;
+}
+
+.auth-gate-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.auth-gate-brand img {
+  width: 28px;
+  height: 28px;
+}
+
+.auth-gate h1 {
+  margin: 8px 0 10px;
+  color: var(--ink);
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.auth-gate-message {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.auth-gate-message[data-state="warning"] {
+  color: #8a6400;
+}
+
+.auth-gate-message[data-state="error"] {
+  color: var(--danger);
+}

@@ -1,0 +1,53 @@
+{
+    "manifest_version": 3,
+    "name": "Andiamo",
+    "short_name": "Andiamo",
+    "version": "1.0",
+    "description": "Capture Italian words as you read. Analyze, save, and review them later in Andiamo.",
+    "icons": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+    },
+    "permissions": [
+        "contextMenus",
+        "activeTab",
+        "scripting",
+        "storage"
+    ],
+    "host_permissions": [
+        "http://localhost:5000/*",
+        "https://*/*",
+        "file://*/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": "Andiamo"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "url-utils.js",
+                "content.js"
+            ],
+            "css": [
+                "styles.css"
+            ]
+        }
+    ],
+    "options_page": "options.html",
+    "commands": {
+        "analyze_selection": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+E",
+                "mac": "Command+Shift+E"
+            },
+            "description": "Analyze selection with Andiamo"
+        }
+    }
+}

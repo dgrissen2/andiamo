@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Andiamo Options</title>
+    <style>
+        :root {
+            --ink: #1F3A5F;
+            --mare: #3E5E95;
+            --muted: #6A7498;
+            --border: #E5E8EF;
+            --paper: #F4F2EE;
+            --latte: #FAF8F4;
+            --panna: #FFFDF9;
+            --danger: #B84444;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 360px;
+            margin: 0;
+            padding: 18px;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 14px;
+        }
+
+        .options-card {
+            display: grid;
+            gap: 14px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--latte);
+            box-shadow: 0 2px 8px rgba(31, 58, 95, 0.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+        }
+
+        .mark {
+            display: inline-flex;
+            width: 24px;
+            height: 24px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 7px;
+            background: var(--ink);
+            color: var(--latte);
+            font-size: 15px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.2;
+        }
+
+        label {
+            display: grid;
+            gap: 7px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            min-height: 38px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 10px;
+            background: var(--panna);
+            color: var(--ink);
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(62, 94, 149, 0.18);
+        }
+
+        button {
+            min-height: 38px;
+            border: 0;
+            border-radius: 10px;
+            padding: 8px 12px;
+            background: var(--ink);
+            color: var(--latte);
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: var(--mare);
+        }
+
+        #status {
+            min-height: 18px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        #status.success {
+            color: var(--ink);
+        }
+
+        #status.error {
+            color: var(--danger);
+        }
+
+        .field-hint {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="options-card">
+        <div class="brand">
+            <span class="mark">A</span>
+            <h1>Andiamo extension</h1>
+        </div>
+        <label>
+            Server URL
+            <input type="url" id="serverUrl" placeholder="https://your-andiamo-server.example" required>
+        </label>
+        <p class="field-hint">Use a trusted Andiamo server. HTTPS is required except for localhost testing.</p>
+        <label>
+            Server passcode
+            <input
+                type="password"
+                id="serverPasscode"
+                placeholder="ANDIAMO_SERVER_PASSCODE"
+                autocomplete="off"
+            >
+        </label>
+        <p class="field-hint">Use the same passcode set on Fly as ANDIAMO_SERVER_PASSCODE.</p>
+        <button id="save" type="button">Save settings</button>
+        <div id="status" aria-live="polite"></div>
+    </main>
+    <script src="url-utils.js"></script>
+    <script src="options.js"></script>
+</body>
+
+</html>

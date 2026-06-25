@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Andiamo">
+  
+  <rect x="2" y="2" width="44" height="44" rx="11" fill="#1F3A5F"></rect>
+  
+  <g fill="none" stroke="#FAF8F4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M15 34 L24 14 L33 34"></path>
+    
+    <path d="M18.5 27 L31 27"></path>
+  </g>
+  
+  <circle cx="34.5" cy="14" r="2.25" fill="#D4647A"></circle>
+</svg>

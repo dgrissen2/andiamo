@@ -1,0 +1,50 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r translation_helper/requirements-dev.txt
+      - run: pytest translation_helper -q
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: cd app && npm ci
+      - run: cd app && npm test -- --runInBand
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          private_city='Bolog''na'
+          demo_slug='italian-helper''-demo'
+          profile_american='American ''adult'
+          profile_living_city='living in '"$private_city"
+          profile_living_italy='living in ''Italy'
+          mail_g='gma''il'
+          mail_i='icl''oud'
+          mail_o='out''look'
+          mail_y='yah''oo'
+          bundle_private='com[.]dgris''sen'
+          bundle_legacy='com[.]italian''lessons'
+          home_private='/Us''ers/[^/]+'
+          blocked="fly[.]dev|${demo_slug}|${profile_american}|${profile_living_city}|${profile_living_italy}|${private_city}|${mail_g}|${mail_i}|${mail_o}|${mail_y}|${home_private}|${bundle_private}|${bundle_legacy}"
+          if rg -n "$blocked" .; then
+            echo "Private/publication-blocked string found"
+            exit 1
+          fi
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2

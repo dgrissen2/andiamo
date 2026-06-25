@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Andiamo Capture</title>
+    <link rel="stylesheet" href="/capture/assets/andiamo.css" />
+    <link rel="stylesheet" href="/capture/assets/capture.css" />
+  </head>
+  <body>
+    <section id="auth-gate" class="auth-gate" aria-live="polite">
+      <div class="auth-gate-panel">
+        <div class="auth-gate-brand">
+          <img src="/capture/assets/andiamo-logo-mark.svg" alt="" />
+          <span>andiamo</span>
+        </div>
+        <p class="eyebrow">SERVER AUTH</p>
+        <h1 id="auth-gate-title">Checking server access</h1>
+        <p id="auth-gate-message" class="auth-gate-message">
+          Waiting for the Andiamo Chrome extension to provide the server passcode.
+        </p>
+      </div>
+    </section>
+
+    <div id="app-shell" class="console-shell capture-shell" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="/capture" aria-label="Andiamo capture">
+          <img src="/capture/assets/andiamo-logo-mark.svg" alt="" />
+          <span>andiamo</span>
+        </a>
+        <nav class="nav-list" aria-label="Capture navigation">
+          <a class="nav-item active" href="/capture">Capture</a>
+          <a class="nav-item" href="/console">Words</a>
+          <a class="nav-item" href="/conjugation">Conjugation</a>
+        </nav>
+        <div class="sidebar-footer">
+          <p class="eyebrow">API target</p>
+          <p id="api-target">Loading...</p>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">CAPTURE / SRS</p>
+            <h1>Rapid capture</h1>
+            <p>
+              Save Italian words, add your own note, and keep the enrichment
+              pipeline moving without leaving the keyboard.
+            </p>
+          </div>
+          <a class="a-button" href="/console">Words console</a>
+        </header>
+
+        <section class="capture-workspace">
+          <section class="a-card capture-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">NEW ENTRY</p>
+              <h2>Save word</h2>
+            </div>
+          </div>
+          <form id="capture-form" class="capture-form">
+            <label class="field">
+              <span>Sticky tag</span>
+              <div class="inline-field">
+                <div class="tag-typeahead">
+                  <input
+                    id="tag-input"
+                    name="tag"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="tag-typeahead-menu"
+                    placeholder="search or type a new tag"
+                  />
+                  <div
+                    id="tag-typeahead-menu"
+                    class="typeahead-menu hidden"
+                    role="listbox"
+                  ></div>
+                </div>
+                <button id="clear-tag-button" type="button" class="a-button secondary compact">
+                  Clear Tag
+                </button>
+              </div>
+              <small class="field-hint">
+                Persists from save to save until you clear it.
+              </small>
+            </label>
+
+            <label class="field">
+              <span>Italian word or phrase</span>
+              <input
+                id="term-input"
+                name="term"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="e.g. ci metto un attimo"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Your note or definition (optional)</span>
+              <textarea
+                id="note-input"
+                name="note"
+                rows="3"
+                spellcheck="false"
+                placeholder="Appended as your own note without replacing the generated meaning."
+              ></textarea>
+            </label>
+
+            <div class="actions">
+              <button id="save-button" type="submit" class="a-button">Save</button>
+              <button id="clear-button" type="button" class="a-button secondary">Clear Entry</button>
+              <span id="status" class="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div id="local-debug-warning" class="local-debug-warning hidden" role="alert">
+            <strong>Local debug mode is not synced.</strong>
+            Saves, edits, and B1 label changes will write only to this Mac.
+            <button id="ack-local-debug-button" type="button" class="a-button secondary compact">
+              Continue local debug
+            </button>
+          </div>
+
+          <div class="hotkeys">
+            <span><kbd>Enter</kbd> save from the word field</span>
+            <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> save from anywhere</span>
+            <span><kbd>Alt</kbd> + <kbd>1</kbd> focus tag</span>
+            <span><kbd>Alt</kbd> + <kbd>2</kbd> focus word</span>
+            <span><kbd>Alt</kbd> + <kbd>3</kbd> focus note</span>
+            <span><kbd>Esc</kbd> clear entry</span>
+            <span><kbd>↑</kbd> restore last submission</span>
+          </div>
+          </section>
+
+          <aside class="inspector">
+          <section class="a-card panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">LATEST</p>
+                <h2>Enrichment</h2>
+              </div>
+              <p id="stats-summary">Loading SRS stats...</p>
+            </div>
+            <div id="analysis-empty" class="empty-state">
+              Your latest save will show up here.
+            </div>
+            <article id="analysis-card" class="analysis-card hidden">
+              <div class="analysis-header">
+                <h3 id="analysis-term"></h3>
+                <div class="analysis-badges">
+                  <span id="analysis-b1" class="pill b1-pill hidden"></span>
+                  <span id="analysis-translation" class="pill"></span>
+                </div>
+              </div>
+              <p id="analysis-tags" class="meta-line hidden"></p>
+              <div id="analysis-b1-controls" class="b1-controls hidden" aria-label="Update B1 category"></div>
+              <p id="analysis-note" class="user-note hidden"></p>
+              <dl class="analysis-meta">
+                <div>
+                  <dt>Example</dt>
+                  <dd id="analysis-example"></dd>
+                </div>
+                <div>
+                  <dt>English</dt>
+                  <dd id="analysis-example-translation"></dd>
+                </div>
+                <div id="analysis-verb-row" class="hidden">
+                  <dt>Verb</dt>
+                  <dd id="analysis-verb"></dd>
+                </div>
+              </dl>
+            </article>
+          </section>
+
+          <section class="a-card panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">RECENT</p>
+                <h2>Saves</h2>
+              </div>
+              <button id="refresh-button" type="button" class="a-button secondary">Refresh</button>
+            </div>
+            <ul id="recent-list" class="recent-list"></ul>
+          </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <form id="edit-form" class="edit-modal">
+        <div class="modal-heading">
+          <h2 id="edit-modal-title">Edit Saved Word</h2>
+          <button id="edit-close-button" type="button" class="modal-close" aria-label="Close edit dialog">×</button>
+        </div>
+        <input id="edit-original-key" type="hidden" />
+        <label class="field">
+          <span>Italian word or phrase</span>
+          <input id="edit-word-input" type="text" autocomplete="off" spellcheck="false" required />
+        </label>
+        <label class="field">
+          <span>English translation</span>
+          <input id="edit-translation-input" type="text" autocomplete="off" spellcheck="false" />
+        </label>
+        <label class="field">
+          <span>Note</span>
+          <textarea id="edit-note-input" rows="4" spellcheck="false"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button id="edit-save-button" type="submit" class="a-button">Save changes</button>
+          <button id="edit-cancel-button" type="button" class="a-button secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="/capture/assets/auth.js"></script>
+    <script src="/capture/assets/capture.js"></script>
+  </body>
+</html>

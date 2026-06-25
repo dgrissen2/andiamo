@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Andiamo Vocabulary Library</title>
+    <link rel="stylesheet" href="/console/assets/andiamo.css" />
+    <link rel="stylesheet" href="/console/assets/words.css" />
+  </head>
+  <body>
+    <section id="auth-gate" class="auth-gate" aria-live="polite">
+      <div class="auth-gate-panel">
+        <div class="auth-gate-brand">
+          <img src="/console/assets/andiamo-logo-mark.svg" alt="" />
+          <span>andiamo</span>
+        </div>
+        <p class="eyebrow">SERVER AUTH</p>
+        <h1 id="auth-gate-title">Checking server access</h1>
+        <p id="auth-gate-message" class="auth-gate-message">
+          Waiting for the Andiamo Chrome extension to provide the server passcode.
+        </p>
+      </div>
+    </section>
+
+    <div id="app-shell" class="console-shell" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="/console" aria-label="Andiamo vocabulary library">
+          <img src="/console/assets/andiamo-logo-mark.svg" alt="" />
+          <span>andiamo</span>
+        </a>
+        <nav class="nav-list" aria-label="Andiamo tools">
+          <a class="nav-item" href="/capture">Capture</a>
+          <a class="nav-item active" href="/console">Words</a>
+          <a class="nav-item" href="/conjugation">Conjugation</a>
+        </nav>
+        <div class="sidebar-footer">
+          <p class="eyebrow">API target</p>
+          <p id="api-target">Loading...</p>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">VOCABULARY · SRS</p>
+            <h1>Vocabulary library</h1>
+            <p>Check SRS totals, browse tags, and maintain B1 metadata.</p>
+          </div>
+          <a class="a-button" href="/capture">Rapid capture</a>
+        </header>
+
+        <section class="stats-grid" aria-label="SRS summary">
+          <article class="a-card stat-card">
+            <p class="eyebrow">WORDS</p>
+            <strong id="total-words">0</strong>
+            <span>tracked in SRS</span>
+          </article>
+          <article class="a-card stat-card">
+            <p class="eyebrow">DUE NOW</p>
+            <strong id="due-now">0</strong>
+            <span>ready for review</span>
+          </article>
+          <article class="a-card stat-card">
+            <p class="eyebrow">B1 PRIORITY</p>
+            <strong id="b1-count">--</strong>
+            <span>Core/Plus words</span>
+          </article>
+          <article class="a-card stat-card">
+            <p class="eyebrow">VISIBLE</p>
+            <strong id="visible-count">0</strong>
+            <span>loaded rows</span>
+          </article>
+        </section>
+
+        <section class="workspace-grid">
+          <section class="a-card words-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">LIBRARY</p>
+                <h2>Saved words</h2>
+              </div>
+              <div class="section-actions">
+                <label class="search-field">
+                  <span class="sr-only">Search words</span>
+                  <input id="search-input" type="search" placeholder="Search words or meanings..." />
+                </label>
+                <button id="refresh-button" class="a-button secondary" type="button">Refresh data</button>
+              </div>
+            </div>
+
+            <div id="tag-filter-list" class="tag-filter-list" aria-label="Tag filters"></div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Word</th>
+                    <th>Meaning</th>
+                    <th>Tags</th>
+                    <th>SRS</th>
+                    <th>B1</th>
+                  </tr>
+                </thead>
+                <tbody id="word-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="batch-panel">
+            <div id="admin-actions" class="admin-actions hidden">
+              <section class="a-card batch-card">
+                <p class="eyebrow">B1 BATCH</p>
+                <h2>Category calibration</h2>
+                <p class="panel-copy">
+                  Preview a conservative pass against the B1 guide, then apply reviewed
+                  Core, Plus, and NA categories.
+                </p>
+                <label class="field">
+                  <span>Batch tag</span>
+                  <select id="batch-tag-select">
+                    <option value="">All visible words</option>
+                  </select>
+                </label>
+                <button id="preview-button" class="a-button" type="button">Preview B1 categories</button>
+                <button id="apply-button" class="a-button secondary" type="button" disabled>Apply B1 categories</button>
+                <p id="batch-status" class="batch-status" aria-live="polite"></p>
+              </section>
+
+              <section class="a-card preview-card">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="eyebrow">PREVIEW</p>
+                    <h2>Category results</h2>
+                  </div>
+                  <span id="preview-count" class="a-pill">0</span>
+                </div>
+                <div id="preview-list" class="preview-list">
+                  <p class="empty">Run a preview to see candidates.</p>
+                </div>
+              </section>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="/console/assets/auth.js"></script>
+    <script src="/console/assets/words.js"></script>
+  </body>
+</html>

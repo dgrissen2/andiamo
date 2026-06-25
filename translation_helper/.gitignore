@@ -1,0 +1,8 @@
+
+
+# Runtime LLM cost logs
+llm_usage/
+
+# Runtime artifacts from running tests locally
+idempotency_uniqueness.json
+.idempotency.lock

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48" role="img" aria-label="Andiamo">
+  <rect x="2" y="2" width="44" height="44" rx="11" fill="#FAF8F4"></rect>
+  <g fill="none" stroke="#1F3A5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 34 L24 14 L33 34"></path>
+    <path d="M18.5 27 L31 27"></path>
+  </g>
+  <circle cx="34.5" cy="14" r="2.25" fill="#D4647A"></circle>
+  <text x="58" y="32" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.01em" fill="#FAF8F4">andiamo</text>
+</svg>

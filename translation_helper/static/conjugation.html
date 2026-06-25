@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Andiamo Conjugation Drill</title>
+    <link rel="icon" href="/conjugation/assets/andiamo-logo-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/conjugation/assets/andiamo.css" />
+    <link rel="stylesheet" href="/conjugation/assets/conjugation.css" />
+  </head>
+  <body>
+    <section id="auth-gate" class="auth-gate" aria-live="polite">
+      <div class="auth-gate-panel">
+        <div class="auth-gate-brand">
+          <img src="/conjugation/assets/andiamo-logo-mark.svg" alt="" />
+          <span>andiamo</span>
+        </div>
+        <p class="eyebrow">SERVER AUTH</p>
+        <h1 id="auth-gate-title">Checking server access</h1>
+        <p id="auth-gate-message" class="auth-gate-message">
+          Waiting for the Andiamo Chrome extension to provide the server passcode.
+        </p>
+      </div>
+    </section>
+
+    <div id="app-shell" class="drill-shell" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="/conjugation" aria-label="Andiamo conjugation drill">
+          <img src="/conjugation/assets/andiamo-logo-mark.svg" alt="" />
+          <span>andiamo</span>
+        </a>
+        <nav class="nav-list" aria-label="Andiamo tools">
+          <a class="nav-item" href="/capture">Capture</a>
+          <a class="nav-item" href="/console">Words</a>
+          <a class="nav-item active" href="/conjugation">Conjugation</a>
+        </nav>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">RAPID FIRE</p>
+            <h1>Conjugation drill</h1>
+            <p>High-friction Andiamo vocabulary, production-first sentences, tight tense rotation.</p>
+          </div>
+          <div class="top-actions" aria-label="Drill actions">
+            <button id="reset-button" class="a-button secondary" type="button">Reset</button>
+          </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Session summary">
+          <article class="a-card stat-card">
+            <p class="eyebrow">STREAK</p>
+            <strong id="streak-value">0</strong>
+            <span>current run</span>
+          </article>
+          <article class="a-card stat-card">
+            <p class="eyebrow">BEST</p>
+            <strong id="best-value">0</strong>
+            <span>session high</span>
+          </article>
+          <article class="a-card stat-card">
+            <p class="eyebrow">ACCURACY</p>
+            <strong id="accuracy-value">0%</strong>
+            <span id="attempts-value">0 attempts</span>
+          </article>
+          <article class="a-card stat-card">
+            <p class="eyebrow">DECK</p>
+            <strong id="deck-value">0</strong>
+            <span>verb patterns</span>
+          </article>
+        </section>
+
+        <section class="drill-workspace">
+          <section class="a-card prompt-card" aria-live="polite">
+            <div class="prompt-meta">
+              <span id="tense-chip" class="a-pill priority"></span>
+              <span id="person-chip" class="a-pill info"></span>
+              <span id="infinitive-chip" class="a-pill"></span>
+            </div>
+
+            <div id="sentence-text" class="sentence-text"></div>
+
+            <form id="answer-form" class="answer-form" autocomplete="off">
+              <label class="answer-field" for="answer-input">
+                <span>Answer</span>
+                <input
+                  id="answer-input"
+                  type="text"
+                  inputmode="text"
+                  autocapitalize="none"
+                  spellcheck="false"
+                />
+              </label>
+              <div class="answer-actions" aria-label="Question controls">
+                <button id="back-button" class="a-button secondary" type="button">Back</button>
+                <button id="check-button" class="a-button" type="submit">Check</button>
+                <button id="next-button" class="a-button secondary" type="button">Next</button>
+              </div>
+            </form>
+
+            <div class="hotkeys">
+              <span><kbd>Enter</kbd> check / recheck</span>
+              <span><kbd>→</kbd> next</span>
+              <span><kbd>←</kbd> back</span>
+              <span><kbd>Esc</kbd> skip</span>
+            </div>
+
+            <div id="feedback" class="feedback" aria-live="polite"></div>
+
+            <div class="focus-strip" aria-label="Focus words">
+              <p class="eyebrow">WORDS</p>
+              <div id="focus-word-list" class="focus-word-list"></div>
+            </div>
+          </section>
+
+          <aside class="side-stack">
+            <section class="a-card control-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">TENSES</p>
+                  <h2>Rotation</h2>
+                </div>
+              </div>
+              <div id="tense-controls" class="segmented-grid" aria-label="Tense filters"></div>
+            </section>
+
+            <section class="a-card control-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">PERSONS</p>
+                  <h2>Targets</h2>
+                </div>
+              </div>
+              <div id="person-controls" class="person-grid" aria-label="Person filters"></div>
+            </section>
+
+            <section class="a-card control-card">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">B1 SCOPE</p>
+                  <h2>Word pool</h2>
+                </div>
+              </div>
+              <div id="pattern-list" class="pattern-list"></div>
+            </section>
+
+            <section class="a-card history-card">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">RECENT</p>
+                  <h2>Attempts</h2>
+                </div>
+              </div>
+              <div id="history-list" class="history-list"></div>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="/conjugation/assets/auth.js"></script>
+    <script src="/conjugation/assets/conjugation.js"></script>
+  </body>
+</html>

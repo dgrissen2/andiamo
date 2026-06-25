@@ -1,0 +1,251 @@
+#italian-analyzer-root {
+    --andiamo-ink: #1F3A5F;
+    --andiamo-mare: #3E5E95;
+    --andiamo-muted: #6A7498;
+    --andiamo-subtle: #8A94B8;
+    --andiamo-border: #E5E8EF;
+    --andiamo-border-strong: #D8DEEA;
+    --andiamo-surface: #FFFDF9;
+    --andiamo-soft: #F0F2F7;
+    --andiamo-panel: #F7F8FB;
+    --andiamo-paper: #FAF8F4;
+    --andiamo-coral: #C04E66;
+    --andiamo-danger: #B84444;
+    --andiamo-radius-sm: 8px;
+    --andiamo-radius-md: 10px;
+    --andiamo-radius-lg: 14px;
+    --andiamo-shadow: 0 4px 8px rgba(31, 58, 95, 0.06), 0 20px 40px rgba(31, 58, 95, 0.14);
+    position: absolute;
+    z-index: 10000;
+    display: none;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--andiamo-ink);
+    outline: none;
+}
+
+#italian-analyzer-root .italian-popup {
+    position: relative;
+    width: 320px;
+    max-width: calc(100vw - 24px);
+    background: var(--andiamo-surface);
+    color: var(--andiamo-ink);
+    border-radius: var(--andiamo-radius-lg);
+    padding: 14px;
+    box-shadow: var(--andiamo-shadow);
+    border: 1px solid var(--andiamo-border);
+    outline: none;
+}
+
+#italian-analyzer-root .italian-popup.loading {
+    color: var(--andiamo-muted);
+}
+
+#italian-analyzer-root .italian-popup.error {
+    color: var(--andiamo-danger);
+}
+
+#italian-analyzer-root .italian-popup.error p {
+    margin: 6px 0 0;
+    color: var(--andiamo-muted);
+}
+
+#italian-analyzer-root .italian-popup .close-btn {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    background: none;
+    border: none;
+    color: var(--andiamo-subtle);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+}
+
+#italian-analyzer-root .italian-popup .close-btn:hover {
+    color: var(--andiamo-ink);
+}
+
+#italian-analyzer-root .andiamo-mini-brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    color: var(--andiamo-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+#italian-analyzer-root .andiamo-mark {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    background: var(--andiamo-ink);
+    color: var(--andiamo-paper);
+    font-size: 11px;
+    letter-spacing: 0;
+}
+
+#italian-analyzer-root .loading-copy {
+    color: var(--andiamo-ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#italian-analyzer-root .selected-word {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 2px 22px 2px 0;
+}
+
+#italian-analyzer-root .selected-word span {
+    font-family: Georgia, "IBM Plex Serif", serif;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+#italian-analyzer-root .italian-popup strong {
+    color: var(--andiamo-ink);
+}
+
+#italian-analyzer-root .italian-popup .warning {
+    color: var(--andiamo-coral);
+}
+
+#italian-analyzer-root .italian-popup .verb-info {
+    font-size: 12px;
+    margin: 8px 0;
+    padding: 9px 10px;
+    background: var(--andiamo-soft);
+    border-radius: var(--andiamo-radius-md);
+    color: var(--andiamo-ink);
+}
+
+#italian-analyzer-root .italian-popup .example {
+    font-style: italic;
+    color: var(--andiamo-ink);
+    margin: 10px 0;
+    border-top: 1px solid var(--andiamo-border);
+    padding-top: 10px;
+    font-family: Georgia, "IBM Plex Serif", serif;
+    font-size: 13px;
+}
+
+#italian-analyzer-root .level-picker {
+    margin: 10px 0;
+    padding: 9px;
+    background: var(--andiamo-panel);
+    border: 1px solid var(--andiamo-border);
+    border-radius: var(--andiamo-radius-md);
+}
+
+#italian-analyzer-root .level-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    color: var(--andiamo-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+#italian-analyzer-root .level-picker-header small {
+    color: var(--andiamo-ink);
+    font-size: 10px;
+}
+
+#italian-analyzer-root .level-choice-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+#italian-analyzer-root .italian-popup .level-choice {
+    border: 1px solid var(--andiamo-border-strong);
+    border-radius: var(--andiamo-radius-sm);
+    background: var(--andiamo-surface);
+    color: var(--andiamo-ink);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 4px;
+}
+
+#italian-analyzer-root .italian-popup .level-choice:hover {
+    border-color: var(--andiamo-subtle);
+}
+
+#italian-analyzer-root .italian-popup .level-choice.active {
+    background: var(--andiamo-ink);
+    border-color: var(--andiamo-ink);
+    color: var(--andiamo-paper);
+}
+
+#italian-analyzer-root .italian-popup .level-choice:focus-visible {
+    outline: 2px solid var(--andiamo-coral);
+    outline-offset: 2px;
+}
+
+#italian-analyzer-root .level-reason {
+    margin-top: 7px;
+    color: var(--andiamo-muted);
+    font-size: 11px;
+}
+
+#italian-analyzer-root .italian-popup button#save-btn {
+    background: var(--andiamo-ink);
+    color: var(--andiamo-paper);
+    border: none;
+    padding: 9px 12px;
+    border-radius: var(--andiamo-radius-md);
+    cursor: pointer;
+    width: 100%;
+    font-weight: 700;
+}
+
+#italian-analyzer-root .italian-popup button#save-btn:hover {
+    background: var(--andiamo-mare);
+}
+
+#italian-analyzer-root .save-shortcut-hint {
+    margin-top: 6px;
+    color: var(--andiamo-muted);
+    font-size: 10px;
+    text-align: center;
+}
+
+#italian-analyzer-root #save-status {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 11px;
+    min-height: 1.2em;
+    color: var(--andiamo-muted);
+}
+
+#italian-analyzer-root #save-status.save-status-muted {
+    color: var(--andiamo-muted);
+}
+
+#italian-analyzer-root #save-status.save-status-accent {
+    color: var(--andiamo-coral);
+}
+
+#italian-analyzer-root #save-status.save-status-success {
+    color: var(--andiamo-ink);
+}
+
+#italian-analyzer-root #save-status.save-status-error {
+    color: var(--andiamo-danger);
+}

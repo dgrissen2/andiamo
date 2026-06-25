@@ -1,0 +1,606 @@
+{
+  "version": "2026-06-04",
+  "source": "User-provided PLIDA B1 listening scenario taxonomy",
+  "categories": [
+    {
+      "category_id": "telephone_calls",
+      "label": "Telephone calls",
+      "tier": "tier_1_extremely_common",
+      "description": "Phone conversations where one person calls to change plans, ask for information, leave a message, or solve a practical problem.",
+      "typical_language": [
+        "Vorrei spostare l'appuntamento.",
+        "Mi dispiace, ma non posso venire.",
+        "Puo lasciarmi un recapito?",
+        "La richiamero piu tardi."
+      ],
+      "listening_targets": [
+        "who is calling",
+        "why the call was made",
+        "what changed",
+        "what will happen next",
+        "dates and times"
+      ],
+      "subcategories": [
+        {
+          "subcategory_id": "telephone_calls.change_appointment",
+          "label": "Change an appointment",
+          "scenario_prompt": "A caller asks to move an appointment to another day or time.",
+          "details": "Include the original appointment time, the reason for changing it, the proposed new time, and whether the other person confirms.",
+          "typical_language": ["Vorrei spostare l'appuntamento.", "Le va bene giovedi pomeriggio?", "Mi dispiace per il disturbo."],
+          "listening_targets": ["original time", "new time", "reason for change", "confirmation"]
+        },
+        {
+          "subcategory_id": "telephone_calls.cancel_reservation",
+          "label": "Cancel a reservation",
+          "scenario_prompt": "A caller cancels a restaurant, hotel, or service reservation.",
+          "details": "Include the reservation name, date, reason for cancelling, and any cancellation fee or follow-up.",
+          "typical_language": ["Vorrei annullare la prenotazione.", "A nome di...", "Ci sono penali?"],
+          "listening_targets": ["reservation type", "date", "name", "cancellation consequence"]
+        },
+        {
+          "subcategory_id": "telephone_calls.ask_information",
+          "label": "Ask for information",
+          "scenario_prompt": "A caller asks an office or business for opening hours, documents, prices, or directions.",
+          "details": "Include at least two concrete facts and one clarifying question near the end.",
+          "typical_language": ["Vorrei alcune informazioni.", "Quali documenti servono?", "A che ora chiudete?"],
+          "listening_targets": ["requested information", "required item", "opening time", "location"]
+        },
+        {
+          "subcategory_id": "telephone_calls.leave_message",
+          "label": "Leave a message",
+          "scenario_prompt": "Someone calls, the person is not available, and the caller leaves a message.",
+          "details": "Include the caller's name, reason for calling, phone number, and when they expect a reply.",
+          "typical_language": ["Puo lasciare un messaggio?", "Mi puo richiamare?", "Il mio numero e..."],
+          "listening_targets": ["caller identity", "message content", "phone number", "callback timing"]
+        },
+        {
+          "subcategory_id": "telephone_calls.solve_problem",
+          "label": "Solve a problem",
+          "scenario_prompt": "A caller reports a practical problem and the other person proposes a solution.",
+          "details": "Use a realistic problem such as a missed delivery, wrong bill, broken service, or lost document.",
+          "typical_language": ["C'e un problema con...", "Come possiamo risolvere?", "Le mando subito una conferma."],
+          "listening_targets": ["problem", "responsible person", "solution", "next action"]
+        }
+      ]
+    },
+    {
+      "category_id": "travel_transportation",
+      "label": "Travel and transportation",
+      "tier": "tier_1_extremely_common",
+      "description": "Train stations, buses, airports, hotels, delays, platform changes, tickets, directions, and reservations.",
+      "typical_language": [
+        "Il treno partira con venti minuti di ritardo.",
+        "Da quale binario parte?",
+        "Vorrei prenotare una camera.",
+        "C'e una coincidenza per Firenze?"
+      ],
+      "listening_targets": ["delay length", "platform or gate", "destination", "ticket type", "hotel details"],
+      "subcategories": [
+        {
+          "subcategory_id": "travel_transportation.train_delay",
+          "label": "Train delay",
+          "scenario_prompt": "A station announcement or conversation explains a train delay.",
+          "details": "Include train destination, delay length, reason if known, and whether passengers need to change platform.",
+          "typical_language": ["partira con ritardo", "ci scusiamo per il disagio", "binario"],
+          "listening_targets": ["destination", "minutes of delay", "reason", "platform"]
+        },
+        {
+          "subcategory_id": "travel_transportation.platform_change",
+          "label": "Platform change",
+          "scenario_prompt": "A traveler learns that a train, bus, or airport gate has changed.",
+          "details": "Include the original and new platform/gate, departure time, and a warning about timing.",
+          "typical_language": ["il binario e cambiato", "si prega di recarsi", "partenza prevista"],
+          "listening_targets": ["old platform", "new platform", "departure time", "urgency"]
+        },
+        {
+          "subcategory_id": "travel_transportation.buy_ticket",
+          "label": "Buy tickets",
+          "scenario_prompt": "A traveler buys a ticket and asks about price, route, or validation.",
+          "details": "Include one-way or return ticket, destination, time, price, and a practical rule.",
+          "typical_language": ["Vorrei un biglietto per...", "solo andata o andata e ritorno", "deve convalidare"],
+          "listening_targets": ["ticket type", "price", "destination", "rule"]
+        },
+        {
+          "subcategory_id": "travel_transportation.ask_directions",
+          "label": "Ask for directions",
+          "scenario_prompt": "A traveler asks how to reach a place using public transportation or walking.",
+          "details": "Include route steps, landmarks, time estimate, and a possible mistake to avoid.",
+          "typical_language": ["Deve prendere l'autobus", "scenda alla seconda fermata", "e di fronte a..."],
+          "listening_targets": ["route", "stop", "landmark", "travel time"]
+        },
+        {
+          "subcategory_id": "travel_transportation.hotel_check_in",
+          "label": "Hotel check-in",
+          "scenario_prompt": "A guest checks into a hotel and confirms room, documents, breakfast, and checkout.",
+          "details": "Include reservation name, room type, one service detail, and one time.",
+          "typical_language": ["Ho una prenotazione", "la colazione e inclusa", "il check-out e alle..."],
+          "listening_targets": ["reservation name", "room type", "service included", "checkout time"]
+        }
+      ]
+    },
+    {
+      "category_id": "work_employment",
+      "label": "Work and employment",
+      "tier": "tier_1_extremely_common",
+      "description": "Job interviews, schedules, colleagues, duties, contracts, overtime, and workplace problems.",
+      "typical_language": [
+        "Quali sono le sue esperienze?",
+        "L'orario e flessibile.",
+        "Devo fare gli straordinari.",
+        "Il contratto scade a giugno."
+      ],
+      "listening_targets": ["role", "schedule", "duty", "problem", "contract date"],
+      "subcategories": [
+        {
+          "subcategory_id": "work_employment.job_interview",
+          "label": "Job interview",
+          "scenario_prompt": "A candidate answers questions in a job interview.",
+          "details": "Include previous experience, availability, one required duty, and the next step in the hiring process.",
+          "typical_language": ["Quali sono le sue esperienze?", "Sono disponibile da...", "Le faremo sapere."],
+          "listening_targets": ["experience", "availability", "duty", "next step"]
+        },
+        {
+          "subcategory_id": "work_employment.work_schedule",
+          "label": "Work schedule",
+          "scenario_prompt": "Two people discuss shifts, flexibility, overtime, or a schedule change.",
+          "details": "Include days, hours, reason for the change, and who must approve it.",
+          "typical_language": ["L'orario e flessibile", "devo fare gli straordinari", "turno"],
+          "listening_targets": ["days", "hours", "reason", "approval"]
+        },
+        {
+          "subcategory_id": "work_employment.colleague_problem",
+          "label": "Colleague problem",
+          "scenario_prompt": "A worker talks about a misunderstanding or practical issue with a colleague.",
+          "details": "Include the problem, each person's responsibility, and the proposed solution.",
+          "typical_language": ["C'e stato un malinteso", "ne parlo con il collega", "possiamo organizzarci meglio"],
+          "listening_targets": ["problem", "responsibility", "solution", "tone"]
+        },
+        {
+          "subcategory_id": "work_employment.contract_deadline",
+          "label": "Contract deadline",
+          "scenario_prompt": "An employee asks about a contract, deadline, renewal, or document.",
+          "details": "Include the contract end date, required document, and whether renewal is possible.",
+          "typical_language": ["Il contratto scade a giugno", "serve una firma", "rinnovo"],
+          "listening_targets": ["deadline", "document", "renewal status", "responsible office"]
+        }
+      ]
+    },
+    {
+      "category_id": "school_courses",
+      "label": "School and courses",
+      "tier": "tier_1_extremely_common",
+      "description": "Language courses, university courses, registration, exams, class schedules, and course requirements.",
+      "typical_language": [
+        "Mi sono iscritto al corso.",
+        "Quando si svolge l'esame?",
+        "Le lezioni iniziano lunedi."
+      ],
+      "listening_targets": ["course name", "registration step", "exam date", "schedule", "requirement"],
+      "subcategories": [
+        {
+          "subcategory_id": "school_courses.course_registration",
+          "label": "Course registration",
+          "scenario_prompt": "A student asks how to register for a language, school, or university course.",
+          "details": "Include deadline, documents, fee, and where to send the application.",
+          "typical_language": ["Mi sono iscritto", "modulo di iscrizione", "entro venerdi"],
+          "listening_targets": ["deadline", "documents", "fee", "submission place"]
+        },
+        {
+          "subcategory_id": "school_courses.exam_schedule",
+          "label": "Exam schedule",
+          "scenario_prompt": "A student asks when and where an exam will take place.",
+          "details": "Include date, time, room, and what students must bring.",
+          "typical_language": ["Quando si svolge l'esame?", "aula", "portare un documento"],
+          "listening_targets": ["date", "time", "room", "required item"]
+        },
+        {
+          "subcategory_id": "school_courses.class_change",
+          "label": "Class schedule change",
+          "scenario_prompt": "A school or teacher announces a change to class time or location.",
+          "details": "Include old schedule, new schedule, reason, and whether the change is temporary.",
+          "typical_language": ["Le lezioni iniziano", "la lezione e spostata", "solo per questa settimana"],
+          "listening_targets": ["old time", "new time", "reason", "duration"]
+        },
+        {
+          "subcategory_id": "school_courses.study_difficulty",
+          "label": "Study difficulty",
+          "scenario_prompt": "A learner asks for help with a course, exam preparation, or study routine.",
+          "details": "Include the difficult topic, advice from another person, and a practical next step.",
+          "typical_language": ["Ho difficolta con...", "ti consiglio di...", "ripassare"],
+          "listening_targets": ["difficulty", "advice", "next step", "opinion"]
+        }
+      ]
+    },
+    {
+      "category_id": "health_doctor",
+      "label": "Health and doctor's appointments",
+      "tier": "tier_1_extremely_common",
+      "description": "Symptoms, prescriptions, doctor appointments, pharmacy advice, and practical health recommendations.",
+      "typical_language": [
+        "Ho mal di testa.",
+        "Deve prendere questa medicina.",
+        "Prenoto una visita."
+      ],
+      "listening_targets": ["symptom", "appointment time", "medicine instructions", "advice", "follow-up"],
+      "subcategories": [
+        {
+          "subcategory_id": "health_doctor.describe_symptoms",
+          "label": "Describe symptoms",
+          "scenario_prompt": "A patient describes symptoms to a doctor or pharmacist.",
+          "details": "Include when symptoms started, severity, and one question from the doctor.",
+          "typical_language": ["Ho mal di testa", "da due giorni", "ha anche la febbre?"],
+          "listening_targets": ["symptom", "duration", "severity", "doctor question"]
+        },
+        {
+          "subcategory_id": "health_doctor.book_visit",
+          "label": "Book a visit",
+          "scenario_prompt": "A patient books, confirms, or changes a medical appointment.",
+          "details": "Include doctor type, date, time, and documents or health card reminder.",
+          "typical_language": ["Prenoto una visita", "tessera sanitaria", "e disponibile martedi?"],
+          "listening_targets": ["doctor type", "date", "time", "document"]
+        },
+        {
+          "subcategory_id": "health_doctor.prescription_instructions",
+          "label": "Prescription instructions",
+          "scenario_prompt": "A doctor or pharmacist explains how to take medicine.",
+          "details": "Include dosage, frequency, duration, and one warning.",
+          "typical_language": ["Deve prendere questa medicina", "due volte al giorno", "dopo i pasti"],
+          "listening_targets": ["dosage", "frequency", "duration", "warning"]
+        },
+        {
+          "subcategory_id": "health_doctor.health_advice",
+          "label": "Health advice",
+          "scenario_prompt": "A doctor gives advice about rest, diet, exercise, or follow-up care.",
+          "details": "Include one recommendation, one thing to avoid, and when to return if symptoms continue.",
+          "typical_language": ["Deve riposare", "eviti di...", "se non passa, torni"],
+          "listening_targets": ["recommendation", "avoidance", "return timing", "condition"]
+        }
+      ]
+    },
+    {
+      "category_id": "shopping_services",
+      "label": "Shopping and services",
+      "tier": "tier_2_very_common",
+      "description": "Returns, complaints, purchases, warranties, receipts, and store or service information.",
+      "typical_language": [
+        "Vorrei cambiare questo prodotto.",
+        "Ho perso lo scontrino.",
+        "E ancora in garanzia?"
+      ],
+      "listening_targets": ["product", "problem", "receipt status", "warranty", "solution"],
+      "subcategories": [
+        {
+          "subcategory_id": "shopping_services.product_return",
+          "label": "Return or exchange",
+          "scenario_prompt": "A customer wants to return or exchange a product.",
+          "details": "Include what was bought, why it is being returned, receipt status, and store policy.",
+          "typical_language": ["Vorrei cambiare questo prodotto", "ho perso lo scontrino", "entro trenta giorni"],
+          "listening_targets": ["product", "reason", "receipt", "policy"]
+        },
+        {
+          "subcategory_id": "shopping_services.service_complaint",
+          "label": "Service complaint",
+          "scenario_prompt": "A customer complains about a delivery, repair, subscription, or bill.",
+          "details": "Include the service, what went wrong, what the customer wants, and the proposed fix.",
+          "typical_language": ["Non sono soddisfatto", "c'e stato un errore", "possiamo rimborsarla"],
+          "listening_targets": ["service", "mistake", "requested solution", "proposed fix"]
+        },
+        {
+          "subcategory_id": "shopping_services.warranty_question",
+          "label": "Warranty question",
+          "scenario_prompt": "A customer asks if a broken product is still under warranty.",
+          "details": "Include purchase date, defect, warranty status, and what document is needed.",
+          "typical_language": ["E ancora in garanzia?", "serve lo scontrino", "difetto"],
+          "listening_targets": ["purchase date", "defect", "warranty status", "document"]
+        },
+        {
+          "subcategory_id": "shopping_services.store_information",
+          "label": "Store information",
+          "scenario_prompt": "A customer asks for store hours, availability, size, price, or delivery information.",
+          "details": "Include at least one price/time detail and whether the product or service is available.",
+          "typical_language": ["Avete questo modello?", "quanto costa?", "siamo aperti fino alle..."],
+          "listening_targets": ["availability", "price", "time", "condition"]
+        }
+      ]
+    },
+    {
+      "category_id": "renting_housing",
+      "label": "Renting or housing",
+      "tier": "tier_2_very_common",
+      "description": "Apartments, repairs, rent, neighbors, moving, visits, heating, and landlord communication.",
+      "typical_language": [
+        "L'affitto e incluso?",
+        "C'e un problema con il riscaldamento.",
+        "Vorrei visitare l'appartamento."
+      ],
+      "listening_targets": ["rent amount", "included service", "repair problem", "appointment", "moving date"],
+      "subcategories": [
+        {
+          "subcategory_id": "renting_housing.visit_apartment",
+          "label": "Visit an apartment",
+          "scenario_prompt": "A renter arranges or attends an apartment viewing.",
+          "details": "Include location, rent, included expenses, appointment time, and one question about the apartment.",
+          "typical_language": ["Vorrei visitare l'appartamento", "l'affitto e incluso?", "spese condominiali"],
+          "listening_targets": ["location", "rent", "included costs", "appointment time"]
+        },
+        {
+          "subcategory_id": "renting_housing.heating_repair",
+          "label": "Heating or repair problem",
+          "scenario_prompt": "A tenant reports a heating, plumbing, appliance, or electricity problem.",
+          "details": "Include what is broken, when it started, how urgent it is, and when someone will come.",
+          "typical_language": ["C'e un problema con il riscaldamento", "da ieri", "manda un tecnico"],
+          "listening_targets": ["broken item", "start time", "urgency", "repair appointment"]
+        },
+        {
+          "subcategory_id": "renting_housing.neighbor_issue",
+          "label": "Neighbor issue",
+          "scenario_prompt": "A tenant talks about noise, shared spaces, or another neighbor problem.",
+          "details": "Include the problem, when it happens, who will be contacted, and the desired solution.",
+          "typical_language": ["i vicini fanno rumore", "ne parlo con l'amministratore", "dopo le dieci"],
+          "listening_targets": ["problem", "time", "person contacted", "solution"]
+        },
+        {
+          "subcategory_id": "renting_housing.moving_out",
+          "label": "Moving",
+          "scenario_prompt": "A tenant discusses moving in or moving out.",
+          "details": "Include dates, keys, deposit, and one practical arrangement.",
+          "typical_language": ["trasloco", "consegna delle chiavi", "caparra"],
+          "listening_targets": ["date", "keys", "deposit", "arrangement"]
+        }
+      ]
+    },
+    {
+      "category_id": "leisure_free_time",
+      "label": "Leisure and free time",
+      "tier": "tier_2_very_common",
+      "description": "Cinema, concerts, sports, hobbies, meeting friends, outdoor activities, and plans.",
+      "typical_language": [
+        "Andiamo al cinema?",
+        "A che ora comincia lo spettacolo?",
+        "Mi piace fare escursioni."
+      ],
+      "listening_targets": ["activity", "time", "place", "preference", "plan change"],
+      "subcategories": [
+        {
+          "subcategory_id": "leisure_free_time.cinema_concert",
+          "label": "Cinema or concert",
+          "scenario_prompt": "Friends plan or discuss going to a movie, concert, or show.",
+          "details": "Include title or event, start time, ticket price, and where to meet.",
+          "typical_language": ["Andiamo al cinema?", "A che ora comincia lo spettacolo?", "biglietti"],
+          "listening_targets": ["event", "start time", "price", "meeting place"]
+        },
+        {
+          "subcategory_id": "leisure_free_time.sports_hobby",
+          "label": "Sports or hobby",
+          "scenario_prompt": "Someone talks about a sport, class, or hobby routine.",
+          "details": "Include frequency, place, why the person likes it, and a change in schedule.",
+          "typical_language": ["Mi piace fare escursioni", "vado due volte alla settimana", "allenamento"],
+          "listening_targets": ["frequency", "place", "reason", "schedule change"]
+        },
+        {
+          "subcategory_id": "leisure_free_time.meet_friends",
+          "label": "Meeting friends",
+          "scenario_prompt": "Friends arrange when and where to meet.",
+          "details": "Include proposed time, alternative time, place, and who cannot come.",
+          "typical_language": ["Ci vediamo alle...", "non posso venire", "facciamo piu tardi"],
+          "listening_targets": ["time", "alternative", "place", "person absent"]
+        },
+        {
+          "subcategory_id": "leisure_free_time.local_event",
+          "label": "Local free-time event",
+          "scenario_prompt": "Someone gives information about a weekend market, tour, class, or community activity.",
+          "details": "Include place, time, cost, and whether reservation is required.",
+          "typical_language": ["si tiene in piazza", "l'ingresso e gratuito", "bisogna prenotare"],
+          "listening_targets": ["place", "time", "cost", "reservation"]
+        }
+      ]
+    },
+    {
+      "category_id": "family_relationships",
+      "label": "Family and personal relationships",
+      "tier": "tier_2_very_common",
+      "description": "Family events, helping relatives, birthdays, weddings, disagreements, and social obligations.",
+      "typical_language": [
+        "Mio fratello si sposa.",
+        "Abbiamo organizzato una festa.",
+        "Non siamo d'accordo."
+      ],
+      "listening_targets": ["relationship", "event", "date", "opinion", "problem"],
+      "subcategories": [
+        {
+          "subcategory_id": "family_relationships.family_event",
+          "label": "Family event",
+          "scenario_prompt": "Someone talks about a birthday, wedding, dinner, or family celebration.",
+          "details": "Include who the event is for, date, location, and one preparation task.",
+          "typical_language": ["Mio fratello si sposa", "abbiamo organizzato una festa", "portare una torta"],
+          "listening_targets": ["person", "event", "date", "task"]
+        },
+        {
+          "subcategory_id": "family_relationships.help_relative",
+          "label": "Helping a relative",
+          "scenario_prompt": "Someone explains how they need to help a parent, sibling, child, or older relative.",
+          "details": "Include the relative, practical need, timing, and why help is difficult.",
+          "typical_language": ["Devo aiutare mia madre", "non riesce a...", "passo dopo il lavoro"],
+          "listening_targets": ["relative", "need", "time", "difficulty"]
+        },
+        {
+          "subcategory_id": "family_relationships.disagreement",
+          "label": "Disagreement",
+          "scenario_prompt": "Two people discuss a disagreement about plans, responsibilities, or money.",
+          "details": "Include both opinions, the source of disagreement, and a compromise.",
+          "typical_language": ["Non siamo d'accordo", "secondo me", "troviamo una soluzione"],
+          "listening_targets": ["two opinions", "conflict", "compromise", "tone"]
+        },
+        {
+          "subcategory_id": "family_relationships.invitation_response",
+          "label": "Invitation response",
+          "scenario_prompt": "Someone accepts, declines, or changes a family/social invitation.",
+          "details": "Include the invitation, reason for the answer, and a proposed alternative if relevant.",
+          "typical_language": ["Grazie per l'invito", "purtroppo non posso", "magari un'altra volta"],
+          "listening_targets": ["invitation", "response", "reason", "alternative"]
+        }
+      ]
+    },
+    {
+      "category_id": "public_announcements",
+      "label": "Public announcements",
+      "tier": "tier_2_very_common",
+      "description": "Museum, station, event, and public-service announcements that test comprehension without interaction.",
+      "typical_language": [
+        "Si informa la gentile clientela...",
+        "A causa di...",
+        "L'ingresso sara chiuso."
+      ],
+      "listening_targets": ["audience", "reason", "time", "place", "instruction"],
+      "subcategories": [
+        {
+          "subcategory_id": "public_announcements.station_announcement",
+          "label": "Station announcement",
+          "scenario_prompt": "A station announcement informs travelers about transport changes.",
+          "details": "Include affected passengers, reason, time, and instruction.",
+          "typical_language": ["Si informa la gentile clientela", "a causa di", "binario"],
+          "listening_targets": ["affected travelers", "reason", "time", "instruction"]
+        },
+        {
+          "subcategory_id": "public_announcements.museum_announcement",
+          "label": "Museum announcement",
+          "scenario_prompt": "A museum or exhibition announcement gives visitor information.",
+          "details": "Include opening/closing time, area affected, ticket or entrance rule, and reason.",
+          "typical_language": ["L'ingresso sara chiuso", "la visita guidata", "biglietteria"],
+          "listening_targets": ["time", "area", "rule", "reason"]
+        },
+        {
+          "subcategory_id": "public_announcements.event_announcement",
+          "label": "Event announcement",
+          "scenario_prompt": "An event organizer announces a schedule, location, or weather-related change.",
+          "details": "Include original plan, new plan, reason, and what participants should do.",
+          "typical_language": ["l'evento e spostato", "per motivi di sicurezza", "i partecipanti devono"],
+          "listening_targets": ["old plan", "new plan", "reason", "action"]
+        },
+        {
+          "subcategory_id": "public_announcements.public_service",
+          "label": "Public service information",
+          "scenario_prompt": "A public office or local service announces hours, closures, documents, or service changes.",
+          "details": "Include affected service, date, reason, and where people can get help.",
+          "typical_language": ["gli uffici resteranno chiusi", "per informazioni", "servizio sospeso"],
+          "listening_targets": ["service", "date", "reason", "help channel"]
+        }
+      ]
+    },
+    {
+      "category_id": "environment",
+      "label": "Environmental topics",
+      "tier": "less_common_worth_knowing",
+      "description": "Recycling, pollution, public cleanliness, local environmental initiatives, and everyday sustainable habits.",
+      "typical_language": [
+        "fare la raccolta differenziata",
+        "ridurre l'inquinamento",
+        "iniziativa del quartiere"
+      ],
+      "listening_targets": ["initiative", "rule", "date", "place", "required action"],
+      "subcategories": [
+        {
+          "subcategory_id": "environment.recycling_rules",
+          "label": "Recycling rules",
+          "scenario_prompt": "Someone explains local recycling rules or a change in waste collection.",
+          "details": "Include material type, day/time, location, and what residents must do differently.",
+          "typical_language": ["raccolta differenziata", "bidone", "ritiro"],
+          "listening_targets": ["material", "day", "place", "new rule"]
+        },
+        {
+          "subcategory_id": "environment.local_initiative",
+          "label": "Local initiative",
+          "scenario_prompt": "A community group organizes a clean-up, tree planting, or awareness event.",
+          "details": "Include organizer, date, meeting point, and what participants should bring.",
+          "typical_language": ["iniziativa del quartiere", "volontari", "portare guanti"],
+          "listening_targets": ["organizer", "date", "meeting point", "required item"]
+        },
+        {
+          "subcategory_id": "environment.pollution_problem",
+          "label": "Pollution problem",
+          "scenario_prompt": "People discuss a pollution, noise, traffic, or cleanliness problem.",
+          "details": "Include where the problem is, who is affected, and one proposed solution.",
+          "typical_language": ["inquinamento", "traffico", "segnalare al comune"],
+          "listening_targets": ["location", "affected people", "problem", "solution"]
+        }
+      ]
+    },
+    {
+      "category_id": "technology",
+      "label": "Technology",
+      "tier": "less_common_worth_knowing",
+      "description": "Internet problems, mobile phones, online services, passwords, apps, payments, and digital appointments.",
+      "typical_language": [
+        "Non funziona internet.",
+        "Ho dimenticato la password.",
+        "Devo prenotare online."
+      ],
+      "listening_targets": ["problem", "device or service", "instruction", "deadline", "support channel"],
+      "subcategories": [
+        {
+          "subcategory_id": "technology.internet_problem",
+          "label": "Internet problem",
+          "scenario_prompt": "A customer reports that internet or an online service is not working.",
+          "details": "Include service, when the problem started, troubleshooting step, and technician/support follow-up.",
+          "typical_language": ["Non funziona internet", "riavviare il modem", "assistenza tecnica"],
+          "listening_targets": ["service", "start time", "step", "follow-up"]
+        },
+        {
+          "subcategory_id": "technology.mobile_phone",
+          "label": "Mobile phone issue",
+          "scenario_prompt": "Someone asks for help with a phone, SIM card, plan, or lost device.",
+          "details": "Include phone issue, cost or plan detail, document if needed, and next action.",
+          "typical_language": ["scheda SIM", "piano telefonico", "documento d'identita"],
+          "listening_targets": ["issue", "cost", "document", "next action"]
+        },
+        {
+          "subcategory_id": "technology.online_service",
+          "label": "Online service",
+          "scenario_prompt": "A person uses an online portal to book, pay, upload documents, or recover a password.",
+          "details": "Include website/app action, problem encountered, required document, and deadline.",
+          "typical_language": ["prenotare online", "caricare un documento", "password dimenticata"],
+          "listening_targets": ["online action", "problem", "document", "deadline"]
+        }
+      ]
+    },
+    {
+      "category_id": "cultural_events",
+      "label": "Cultural events",
+      "tier": "less_common_worth_knowing",
+      "description": "Exhibitions, festivals, libraries, guided tours, community events, tickets, schedules, and reservations.",
+      "typical_language": [
+        "mostra",
+        "festival",
+        "visita guidata",
+        "ingresso gratuito"
+      ],
+      "listening_targets": ["event", "place", "time", "cost", "reservation"],
+      "subcategories": [
+        {
+          "subcategory_id": "cultural_events.exhibition",
+          "label": "Exhibition",
+          "scenario_prompt": "Someone gives information about an exhibition or museum visit.",
+          "details": "Include theme, location, opening time, ticket price, and whether booking is needed.",
+          "typical_language": ["mostra", "biglietto ridotto", "prenotazione obbligatoria"],
+          "listening_targets": ["theme", "location", "time", "price", "booking"]
+        },
+        {
+          "subcategory_id": "cultural_events.festival",
+          "label": "Festival",
+          "scenario_prompt": "A local festival announcement or conversation gives practical visitor information.",
+          "details": "Include festival type, date, main activity, transport or weather note, and cost.",
+          "typical_language": ["festival", "programma", "in caso di pioggia"],
+          "listening_targets": ["festival type", "date", "activity", "logistics", "cost"]
+        },
+        {
+          "subcategory_id": "cultural_events.community_event",
+          "label": "Community event",
+          "scenario_prompt": "A library, neighborhood, or association organizes a public cultural activity.",
+          "details": "Include organizer, audience, time, place, and registration requirement.",
+          "typical_language": ["evento aperto a tutti", "biblioteca", "iscrizione gratuita"],
+          "listening_targets": ["organizer", "audience", "time", "place", "registration"]
+        }
+      ]
+    }
+  ]
+}

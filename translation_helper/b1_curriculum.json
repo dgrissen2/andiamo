@@ -1,0 +1,126 @@
+{
+  "version": "2026-04-27",
+  "source": "B1 markdown bootstrapped, hand-audited",
+  "categories": [
+    {
+      "category_id": "making_plans",
+      "label": "Making and changing plans",
+      "subcategories": ["postponing", "accepting invitations", "declining invitations", "rescheduling", "making arrangements"],
+      "common_scenarios": ["Ask a friend to postpone dinner", "Explain why you need to change plans", "Suggest a new time to meet"],
+      "communicative_functions": ["request", "apology", "explanation", "suggestion"],
+      "grammar_functions": ["present tense", "passato prossimo", "conditional", "modal verbs"],
+      "register_notes": ["informal friend", "polite request", "softened refusal"],
+      "example_seed_words": ["rimandare", "spostare", "programma", "domani"]
+    },
+    {
+      "category_id": "travel_logistics",
+      "label": "Travel and transport logistics",
+      "subcategories": ["buying tickets", "asking directions", "delays and problems", "accommodations"],
+      "common_scenarios": ["Buy a train ticket at the station", "Ask how to get to a destination", "Report a problem with a booking"],
+      "communicative_functions": ["request", "question", "complaint", "description"],
+      "grammar_functions": ["present tense", "passato prossimo", "imperative", "conditional"],
+      "register_notes": ["polite stranger", "formal complaint"],
+      "example_seed_words": ["biglietto", "treno", "prenotare", "partenza"]
+    },
+    {
+      "category_id": "daily_routine",
+      "label": "Daily routine and habits",
+      "subcategories": ["morning routine", "work schedule", "evening activities", "weekend habits"],
+      "common_scenarios": ["Describe your typical day", "Talk about what you did yesterday", "Discuss weekend plans"],
+      "communicative_functions": ["narration", "description", "comparison"],
+      "grammar_functions": ["present tense", "passato prossimo", "reflexive verbs", "adverbs of frequency"],
+      "register_notes": ["casual conversation", "friendly chat"],
+      "example_seed_words": ["svegliarsi", "colazione", "lavorare", "sera"]
+    },
+    {
+      "category_id": "health_and_body",
+      "label": "Health, body, and well-being",
+      "subcategories": ["symptoms", "doctor visit", "pharmacy", "exercise"],
+      "common_scenarios": ["Describe symptoms to a doctor", "Buy medicine at a pharmacy", "Talk about exercise habits"],
+      "communicative_functions": ["description", "request", "explanation"],
+      "grammar_functions": ["present tense", "passato prossimo", "imperfetto", "body parts"],
+      "register_notes": ["formal medical", "polite request"],
+      "example_seed_words": ["mal di testa", "febbre", "ricetta", "farmacia"]
+    },
+    {
+      "category_id": "shopping",
+      "label": "Shopping and purchases",
+      "subcategories": ["clothes", "groceries", "returns", "bargaining"],
+      "common_scenarios": ["Ask about sizes and prices", "Return a defective item", "Compare products"],
+      "communicative_functions": ["question", "request", "complaint", "comparison"],
+      "grammar_functions": ["conditional", "comparatives", "demonstratives"],
+      "register_notes": ["polite customer", "casual market"],
+      "example_seed_words": ["comprare", "quanto costa", "taglia", "sconto"]
+    },
+    {
+      "category_id": "food_and_restaurants",
+      "label": "Food, cooking, and eating out",
+      "subcategories": ["ordering", "dietary needs", "cooking", "paying"],
+      "common_scenarios": ["Order a meal at a restaurant", "Explain dietary restrictions", "Ask for the bill"],
+      "communicative_functions": ["request", "description", "preference", "question"],
+      "grammar_functions": ["conditional", "partitive articles", "present tense"],
+      "register_notes": ["polite waiter", "casual friend dinner"],
+      "example_seed_words": ["ordinare", "conto", "menu", "allergico"]
+    },
+    {
+      "category_id": "family_and_relationships",
+      "label": "Family, friends, and relationships",
+      "subcategories": ["family members", "friendships", "events", "feelings"],
+      "common_scenarios": ["Describe your family", "Talk about a friend", "Discuss a family event"],
+      "communicative_functions": ["description", "narration", "emotion"],
+      "grammar_functions": ["possessives", "present tense", "passato prossimo", "imperfetto"],
+      "register_notes": ["intimate family", "friendly casual"],
+      "example_seed_words": ["fratello", "sposarsi", "nipote", "amicizia"]
+    },
+    {
+      "category_id": "work_and_study",
+      "label": "Work, study, and career",
+      "subcategories": ["job description", "interviews", "study habits", "colleagues"],
+      "common_scenarios": ["Describe your job", "Talk about career plans", "Discuss study difficulties"],
+      "communicative_functions": ["description", "explanation", "opinion", "plan"],
+      "grammar_functions": ["present tense", "future tense", "conditional", "relative clauses"],
+      "register_notes": ["formal interview", "casual colleague"],
+      "example_seed_words": ["lavorare", "colloquio", "studiare", "collega"]
+    },
+    {
+      "category_id": "opinions_and_preferences",
+      "label": "Opinions, preferences, and feelings",
+      "subcategories": ["likes and dislikes", "opinions", "agreements", "disagreements"],
+      "common_scenarios": ["Express an opinion about a movie", "Agree or disagree politely", "Describe preferences"],
+      "communicative_functions": ["opinion", "agreement", "disagreement", "preference"],
+      "grammar_functions": ["conditional", "subjunctive basics", "comparatives"],
+      "register_notes": ["polite disagreement", "casual opinion"],
+      "example_seed_words": ["preferire", "secondo me", "piacere", "d'accordo"]
+    },
+    {
+      "category_id": "problems_and_solutions",
+      "label": "Problems, complaints, and solutions",
+      "subcategories": ["household problems", "service complaints", "asking for help", "emergencies"],
+      "common_scenarios": ["Report a problem to a landlord", "Complain about a service", "Ask a neighbor for help"],
+      "communicative_functions": ["complaint", "request", "explanation", "apology"],
+      "grammar_functions": ["passato prossimo", "conditional", "imperative"],
+      "register_notes": ["formal complaint", "polite request"],
+      "example_seed_words": ["problema", "rotto", "aiutare", "riparare"]
+    },
+    {
+      "category_id": "past_experiences",
+      "label": "Past experiences and memories",
+      "subcategories": ["childhood", "travel stories", "past events", "comparisons"],
+      "common_scenarios": ["Tell a story about a past trip", "Compare life then and now", "Describe a memorable event"],
+      "communicative_functions": ["narration", "description", "comparison"],
+      "grammar_functions": ["passato prossimo", "imperfetto", "trapassato prossimo"],
+      "register_notes": ["storytelling", "casual reminiscing"],
+      "example_seed_words": ["ricordare", "quando ero", "una volta", "esperienza"]
+    },
+    {
+      "category_id": "future_plans",
+      "label": "Future plans and aspirations",
+      "subcategories": ["plans", "goals", "hypotheticals", "predictions"],
+      "common_scenarios": ["Discuss vacation plans", "Talk about career goals", "Make predictions"],
+      "communicative_functions": ["plan", "prediction", "hope", "intention"],
+      "grammar_functions": ["future tense", "conditional", "modal verbs"],
+      "register_notes": ["casual plans", "formal aspirations"],
+      "example_seed_words": ["futuro", "vorrei", "spero", "progetto"]
+    }
+  ]
+}

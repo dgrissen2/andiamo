@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Andiamo",
+    "slug": "andiamo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1F3A5F"
+    },
+    "scheme": [
+      "andiamo",
+      "parola"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.andiamo.mobile",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1F3A5F"
+      },
+      "package": "dev.andiamo.mobile",
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-notifications",
+      "expo-secure-store",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "17.0",
+            "useFrameworks": "static",
+            "buildReactNativeFromSource": true
+          }
+        }
+      ],
+      "./plugins/withNonModularHeaders",
+      "./plugins/withDisablePushEntitlement",
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true
+        }
+      ],
+      [
+        "@jamsch/expo-speech-recognition",
+        {
+          "microphonePermission": "Andiamo needs microphone access to listen to Italian words",
+          "speechRecognitionPermission": "Andiamo uses speech recognition to transcribe Italian words"
+        }
+      ],
+      "./plugins/withAppIntents"
+    ],
+    "owner": "andiamo"
+  }
+}
