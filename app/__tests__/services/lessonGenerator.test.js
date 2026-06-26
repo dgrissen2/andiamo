@@ -70,7 +70,7 @@ describe('requestAudioImport', () => {
 
     const result = await requestAudioImport({
       audio: { uri: 'file:///track.mp3', name: 'track.mp3', mimeType: 'audio/mpeg' },
-      title: 'Radio Torino',
+      title: 'Radio Locale',
       speakerCount: 1,
       sourceLabel: 'podcast',
       quizTenses: ['passato prossimo'],

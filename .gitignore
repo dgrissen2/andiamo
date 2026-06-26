@@ -30,3 +30,4 @@ endpoint_reports/
 .idempotency.lock
 idempotency_uniqueness.json
 .andiamo-public-export
+.mcp.json

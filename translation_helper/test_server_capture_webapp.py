@@ -822,14 +822,14 @@ def test_vocab_patch_conflict_error_redacts_new_key(capture_files, monkeypatch):
 
     response = app.test_client().patch(
         "/vocab/ciao",
-        json={"new_canonical_key": "/home/example/private/key"},
+        json={"new_canonical_key": "/home/example/sandbox/key"},
         headers=AUTH_HEADERS,
     )
 
     assert response.status_code == 409
     payload = response.get_json()
     assert payload["error"] == server.VOCAB_CONFLICT_ERROR
-    assert "/home/example/private/key" not in payload["error"]
+    assert "/home/example/sandbox/key" not in payload["error"]
 
 
 def test_b1_preview_counts_core_plus_and_na_for_console(capture_files):

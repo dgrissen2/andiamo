@@ -283,7 +283,7 @@ export default function ConjugationProduceScreen({ tenses, verbCount = 8, onExit
       ? error.code === 'budget'
         ? 'Daily AI limit reached - try again tomorrow.'
         : error.code === 'invalid_tenses'
-          ? 'Turn on 2-5 tenses in Review Settings to practice conjugation.'
+          ? 'Choose 2 to 5 supported tenses for conjugation practice.'
           : error.code === 'unsupported_tenses'
             ? UNSUPPORTED_TENSES_MESSAGE
             : 'Could not load the conjugation drill. Please try again.'

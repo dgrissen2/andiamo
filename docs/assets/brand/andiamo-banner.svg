@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Andiamo app banner</title>
+  <desc id="desc">Blue Andiamo banner with logo and subtitle: Italian B1-language Learning Application Suite.</desc>
+  <!-- Rounded blue banner on a transparent background. The previous full-canvas dark-navy
+       backdrop rect (fill #1F3A5F) was removed so only the rounded card shows; canvas size is
+       kept at 1280x640 so the rounded card keeps its original position and the export's PNG
+       dimension gate still passes. -->
+  <rect x="96" y="96" width="1088" height="448" rx="36" fill="#25466F" stroke="#49678F" stroke-width="2"/>
+  <g transform="translate(158 198)">
+    <rect width="116" height="116" rx="28" fill="#FAF8F4"/>
+    <g fill="none" stroke="#1F3A5F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 82 L58 28 L82 82"/>
+      <path d="M43 64 L73 64"/>
+    </g>
+    <circle cx="84" cy="30" r="7" fill="#D4647A"/>
+  </g>
+  <text x="316" y="288" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="92" font-weight="750" fill="#FAF8F4">Andiamo</text>
+  <text x="322" y="352" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="34" font-weight="520" fill="#DDE8F5">Italian B1-language Learning Application Suite</text>
+</svg>

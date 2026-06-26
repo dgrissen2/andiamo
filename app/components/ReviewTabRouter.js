@@ -3,7 +3,6 @@ import { View, StyleSheet } from 'react-native';
 import { isEnabled } from '../utils/featureFlags';
 import ReviewScreen from './ReviewScreen';
 import ProduceSession from './production/ProduceSession';
-import WrittenProduceScreen from './produce/WrittenProduceScreen';
 import ConjugationProduceScreen from './produce/ConjugationProduceScreen';
 import DailyReview from './review/DailyReview';
 import { SegmentedControl } from './ui';
@@ -11,12 +10,10 @@ import { colors, spacing } from '../theme/tokens';
 
 // Which experience the Produce tab launches:
 //  'conjugation' — verbecc-backed conjugation drill (server /review/production/conjugation)
-//  'written'     — WIP client-generated written-produce screen; not fully functioning yet
 //  'audio'       — audio ProduceSession (kept, not removed)
 const PRODUCE_VARIANT = 'conjugation';
 
 function renderProduce(onExit) {
-  if (PRODUCE_VARIANT === 'written') return <WrittenProduceScreen />;
   if (PRODUCE_VARIANT === 'audio') return <ProduceSession onExit={onExit} />;
   return <ConjugationProduceScreen onExit={onExit} />;
 }

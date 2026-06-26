@@ -96,7 +96,7 @@ REQUIREMENTS:
    - Include a few natural B1-exam red herrings: negated plans, corrected details,
      rejected alternatives, or near dates/times/places that sound plausible but are not the answer
    - Format: "Name: dialogue text" (one line per speaker turn)
-   - Make it engaging, realistic, and useful for an American living in Torino
+   - Make it engaging, realistic, and useful for an intermediate Italian learner
 
 If the topic is a very current event — elections, laws, public figures, technology releases,
 local news, sports/news events, or anything phrased as "today", "latest", "recent", or

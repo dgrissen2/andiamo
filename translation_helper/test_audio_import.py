@@ -40,7 +40,7 @@ class _FakeThread:
 
 def _metadata(**overrides):
     payload = {
-        "title": "Radio Torino",
+        "title": "Radio Locale",
         "speaker_count": 1,
         "source_label": "third-party audio",
         "quiz_tenses": ["passato prossimo"],
@@ -64,7 +64,7 @@ def test_import_audio_endpoint_queues_job(import_env, monkeypatch):
     assert response.status_code == 202
     job_id = response.get_json()["job_id"]
     assert _FakeThread.captured["target"] == server._run_audio_import
-    assert _FakeThread.captured["args"][1]["title"] == "Radio Torino"
+    assert _FakeThread.captured["args"][1]["title"] == "Radio Locale"
     assert _FakeThread.captured["args"][2] == b"audio"
     assert _FakeThread.captured["args"][3] == "radio.mp3"
     assert _FakeThread.captured["args"][4] == "audio/mpeg"
@@ -74,7 +74,7 @@ def test_import_audio_endpoint_queues_job(import_env, monkeypatch):
         headers=AUTH_HEADERS,
     ).get_json()
     assert status["status"] == "pending"
-    assert status["topic"] == "Radio Torino"
+    assert status["topic"] == "Radio Locale"
 
 
 def test_import_audio_endpoint_queues_source_url_job(import_env, monkeypatch):

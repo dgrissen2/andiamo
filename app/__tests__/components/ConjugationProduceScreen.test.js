@@ -116,7 +116,22 @@ describe("ConjugationProduceScreen", () => {
     ]));
   });
 
-  test("shows a settings message instead of fetching all-unsupported tenses", async () => {
+  test("does not point invalid tense errors at Review Settings", async () => {
+    getConjugationProduce.mockRejectedValue({ code: "invalid_tenses" });
+
+    let tree;
+    await act(async () => {
+      tree = renderer.create(<ConjugationProduceScreen />);
+    });
+    await flush();
+
+    const renderedText = textValues(tree);
+    expect(renderedText).toContain("Nothing to conjugate");
+    expect(renderedText).toContain("Choose 2 to 5 supported tenses for conjugation practice.");
+    expect(renderedText.join(" ")).not.toContain("Review Settings");
+  });
+
+  test("shows supported tense guidance instead of fetching all-unsupported tenses", async () => {
     useReviewSettings.mockReturnValue({
       b1Priorities: ["B1_CORE", "B1_PLUS"],
       settingsReady: true,

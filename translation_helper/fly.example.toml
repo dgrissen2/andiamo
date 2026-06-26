@@ -1,8 +1,13 @@
 app = 'andiamo-example'
-primary_region = 'ams'
+primary_region = 'iad'
 
 [env]
   GLOBAL_DAILY_CAP_USD = '1.00'
+  DATA_DIR = '/data'
+
+[[mounts]]
+  source = 'andiamo_data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
@@ -11,3 +16,8 @@ primary_region = 'ams'
   auto_start_machines = true
   min_machines_running = 0
   processes = ['app']
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1

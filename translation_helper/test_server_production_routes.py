@@ -177,11 +177,11 @@ def _valid_cluster(payload: dict[str, Any]) -> dict[str, Any]:
         "schema_version": production_content_generator.PRODUCTION_CONTENT_SCHEMA_VERSION,
         "cluster_type": payload["cluster_type"],
         "target_words": payload["target_words"],
-        "scenario": "Making plans in Torino",
+        "scenario": "Making weekend plans",
         "prompts": [
             {
                 "type": "scenario_production",
-                "scenario": "Making plans in Torino",
+                "scenario": "Making weekend plans",
                 "prompt_en": "Say that you postponed the appointment anyway.",
                 "target_it": "Ho rimandato comunque l'appuntamento.",
                 "tagged_words": ["rimandare", "comunque"],

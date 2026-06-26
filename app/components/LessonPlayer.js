@@ -265,7 +265,7 @@ export default function LessonPlayer({ lesson, onBack }) {
             // expo-audio dispatches setActiveForLockScreen on a native queue; calling it
             // while the player is being released on unmount (e.g. the back arrow) can throw
             // an uncaught ObjC exception that terminates the app
-            // (Crashlytics: performVoidMethodInvocation -> JSError). Only deactivate when we
+            // (Native audio module: performVoidMethodInvocation -> JSError). Only deactivate when we
             // actually activated, and never let a teardown error crash the app.
             if (lockScreenActiveRef.current) {
                 try {

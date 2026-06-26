@@ -7,7 +7,7 @@ and writes a full side-by-side to planning/produce_model_benchmark.md for a
 language-learning-expert review.
 
 Usage:
-    set -a; source /home/example/andiamo-private/.env; set +a   # GROQ + OPENAI keys
+    set -a; source /home/example/andiamo/.env; set +a   # GROQ + OPENAI keys
     python translation_helper/tools/benchmark_produce_models.py
 """
 
@@ -23,7 +23,7 @@ _TH = os.path.dirname(_HERE)
 sys.path.insert(0, _TH)
 import llm_usage  # noqa: E402
 
-_ENV_PATH = "/home/example/andiamo-private/.env"
+_ENV_PATH = "/home/example/andiamo/.env"
 KNOWN_TENSES = [
     "presente", "passato prossimo", "imperfetto", "futuro semplice",
     "condizionale presente", "trapassato prossimo", "imperativo",

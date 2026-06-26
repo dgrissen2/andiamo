@@ -25,7 +25,7 @@ VOCAB_LOCK_FILE = os.path.join(DATA_DIR, ".vocab.lock")
 FLY_HOST = os.environ.get("FLY_APP_NAME", "")
 _allowed_hosts = ["127.0.0.1:*", "localhost:*", "[::1]:*"]
 if FLY_HOST:
-    _allowed_hosts.append(f"{FLY_HOST}.example.invalid")
+    _allowed_hosts.append(f"{FLY_HOST}.fly.dev")
 
 mcp = FastMCP(
     "Italian Learning",

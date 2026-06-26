@@ -24,7 +24,7 @@ def test_health_redacts_precompute_failure(monkeypatch):
     monkeypatch.setattr(server, "LESSON_API_KEY", "test-key")
 
     def fail_health(_data_dir):
-        raise RuntimeError("/home/example/private/precompute.json failed")
+        raise RuntimeError("/home/example/sandbox/precompute.json failed")
 
     monkeypatch.setattr(cluster_precompute, "get_health", fail_health)
 
@@ -40,4 +40,4 @@ def test_health_redacts_precompute_failure(monkeypatch):
         "last_run_ts_ms": None,
         "last_status": "unavailable",
     }
-    assert "/home/example/private" not in str(payload)
+    assert "/home/example/sandbox" not in str(payload)

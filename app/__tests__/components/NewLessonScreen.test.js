@@ -275,7 +275,7 @@ describe('NewLessonScreen design integration', () => {
     await act(async () => {
       inputByPlaceholder(tree, 'https://example.com/episode.mp3 or podcast RSS')
         .props.onChangeText('https://example.com/feed.xml');
-      inputByPlaceholder(tree, 'e.g., Radio Torino interview')
+      inputByPlaceholder(tree, 'e.g., Radio Locale interview')
         .props.onChangeText('Podcast puntata');
     });
     await act(async () => {
@@ -413,7 +413,7 @@ describe('NewLessonScreen design integration', () => {
 
   test('shows safe copy when lesson generation request fails', async () => {
     SecureStore.getItemAsync.mockResolvedValue('sk-test');
-    requestLessonGeneration.mockRejectedValueOnce(new Error('/home/example/private/job.log failed'));
+    requestLessonGeneration.mockRejectedValueOnce(new Error('/home/example/sandbox/job.log failed'));
     const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
     const onStartGeneration = jest.fn();
     let tree;
@@ -446,7 +446,7 @@ describe('NewLessonScreen design integration', () => {
     );
     expect(alertSpy).not.toHaveBeenCalledWith(
       'Generation Failed',
-      '/home/example/private/job.log failed'
+      '/home/example/sandbox/job.log failed'
     );
     expect(onStartGeneration).not.toHaveBeenCalled();
     alertSpy.mockRestore();

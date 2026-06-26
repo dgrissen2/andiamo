@@ -50,7 +50,6 @@
           }
         }
       ],
-      "./plugins/withNonModularHeaders",
       "./plugins/withDisablePushEntitlement",
       [
         "expo-audio",

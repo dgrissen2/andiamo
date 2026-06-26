@@ -543,7 +543,7 @@ export default function NewLessonScreen({
                   style={styles.input}
                   value={importTitle}
                   onChangeText={setImportTitle}
-                  placeholder="e.g., Radio Torino interview"
+                  placeholder="e.g., Radio Locale interview"
                   placeholderTextColor={colors.textSubtle}
                   autoCapitalize="none"
                   inputAccessoryViewID={

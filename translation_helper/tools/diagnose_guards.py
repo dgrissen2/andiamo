@@ -111,7 +111,7 @@ CASES = [
         make_spec("avere sede", server.TARGET_SHAPE_FIXED_PHRASE,
                   server.EXERCISE_KIND_WORD_ORDER, server.VISIBILITY_EXACT_PHRASE,
                   min_w=5, max_w=9),
-        row("avere sede", "La nostra azienda ha sede a Torino.", "presente"),
+        row("avere sede", "La nostra azienda ha sede in una citta locale.", "presente"),
     ),
     (
         "tovaglia (clean noun, should pass)",
