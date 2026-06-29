@@ -64,6 +64,7 @@
           "speechRecognitionPermission": "Andiamo uses speech recognition to transcribe Italian words"
         }
       ],
+      "./plugins/withFmtXcode26Fix",
       "./plugins/withAppIntents"
     ],
     "owner": "andiamo"

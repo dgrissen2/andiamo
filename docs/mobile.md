@@ -74,6 +74,16 @@ npx expo start --dev-client
 For a clean rebuild after dependency or native changes, re-run with
 `--clean-prebuild`. Android follows the same pattern via `npx expo run:android`.
 
+## Troubleshooting
+
+If Xcode 26 fails while compiling `Pods/fmt` with `format-inl.h` errors like
+`call to consteval function is not a constant expression`, regenerate the native
+project so the Podfile patch from `app/plugins/withFmtXcode26Fix.js` is applied:
+
+```bash
+app/deploy.sh --clean-prebuild
+```
+
 ## App configuration notes
 
 - Bundle identifier: `dev.andiamo.mobile`; local state is stored in

@@ -35,7 +35,8 @@ npm ci
 Useful flags (also settable via env): `--device <name|udid>`
 (`ANDIAMO_IOS_DEVICE`), `--configuration <Debug|Release>`
 (`ANDIAMO_IOS_CONFIGURATION`), and `--clean-prebuild` to regenerate native
-projects. After the first native build, iterate on JS with:
+projects. Use `--clean-prebuild` after pulling native config changes, including
+the Xcode 26 `fmt` build fix. After the first native build, iterate on JS with:
 
 ```bash
 npx expo start --dev-client
