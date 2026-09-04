@@ -6,4 +6,4 @@ mcp[cli]
 openai
 requests
 uvicorn
-verbecc==2.0.2
+verbecc==2.0.3
